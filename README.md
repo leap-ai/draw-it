@@ -1,29 +1,39 @@
-# Draw It · Sketch-to-image app with the Leap API
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/leap-ai/draw-it/main/artwork/mobile-dark.webp">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/leap-ai/draw-it/main/artwork/mobile.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/leap-ai/draw-it/main/artwork/desktop-dark.webp">
+  <img src="https://raw.githubusercontent.com/leap-ai/draw-it/main/artwork/desktop.webp" width="100%" alt="Sketch to image. Watercolor and 3D interpretations of the same house drawing.">
+</picture>
 
-Draw on an HTML canvas. Turn the lines into a photo, 3D render, illustration or watercolor with Node.js and JavaScript.
+# Draw It · Sketch to image with JavaScript
 
-This version replaces the old Remix API demo.
+Draw on a canvas with a pen, mouse or finger. Turn the lines into a photo, illustration, watercolor or 3D render. [Make your own](#connect-to-leap).
 
 [Use this template](https://github.com/leap-ai/draw-it/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_docs) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_readme)
 
-## Try the local demo
-
-Use Node.js 22.13 or newer. No API key or package install needed. The demo runs entirely on your computer.
+**Local demo** · Node.js 22.13 or newer · No key or package install
 
 ```sh
 git clone https://github.com/leap-ai/draw-it.git
-cd draw-it
-npm test
-npm start
+cd draw-it && npm start
 ```
 
 Open [http://127.0.0.1:4316](http://127.0.0.1:4316). Choose **Clear**, then draw with a pen, mouse or finger. **Undo** removes the last stroke. **Example** restores the lighthouse. Select **Check price**, then **Run demo**. The demo always returns the same local illustration.
 
+The header shows two styles from [Leap’s gallery](https://www.tryleap.ai/recipes/sketch-to-render?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_gallery). Live results vary. Try a simple house with a pitched roof. Use **Watercolor** first, then try a 3D render. The gallery shows two interpretations of one house drawing.
+
+<details>
+<summary>See the local demo and run its tests</summary>
+
 ![Drawing canvas with a lighthouse sketch and render options](preview.png)
+
+Run `npm test` to check success and error cases offline.
+
+</details>
 
 ## Render the same sketch in two styles
 
-Draw a frame, two circles and a basket. Add a short subject to help the model interpret the lines. Compare `watercolor` with `3d` while keeping the drawing and subject fixed.
+Add a short subject to help the model interpret the lines. Compare `watercolor` with `3d` while keeping the drawing and subject fixed.
 
 This is the body for `POST /v1/quotes`. Replace `file_FROM_UPLOAD` with the ID from [POST /v1/files](https://www.tryleap.ai/docs/files?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_docs).
 
@@ -32,7 +42,7 @@ This is the body for `POST /v1/quotes`. Replace `file_FROM_UPLOAD` with the ID f
   "model": "leap/sketch-to-render@1",
   "input": {
     "sketch": "file_FROM_UPLOAD",
-    "subject": "A bicycle with a basket of tulips",
+    "subject": "Modern house with a garden and large windows",
     "render": "watercolor",
     "aspect_ratio": "4:3",
     "n": 1
@@ -67,6 +77,8 @@ Deleting an upload does not delete the result. Leap retains results in your work
 
 ## How it works
 
+This version replaces the old Remix API demo.
+
 [client.js](client.js) runs in the browser. [leap.js](leap.js) runs on the server and talks to Leap.
 [local.js](local.js) limits requests to the local address, checks the browser origin and serves only the demo files.
 
@@ -92,6 +104,6 @@ For a 401, check the key on the server. For a 403, check its scopes.
 For a 402, check your [plan and credit](https://www.tryleap.ai/docs/pricing?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_docs).
 For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_docs).
 
-The Leap mark identifies the API provider. Replace it with your own branding for your project.
+The MIT license covers the code. Replace the Leap branding and artwork when you publish your own app.
 
 [More Leap examples](https://github.com/leap-ai) · [MIT license](LICENSE.md)
