@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><title>Lighthouse at dusk</title>
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#27205a"/><stop offset=".4" stop-color="#9663b4"/><stop offset=".7" stop-color="#ff8e75"/><stop offset="1" stop-color="#ffcc83"/></linearGradient>
+<linearGradient id="beam" x2="1" y2="0"><stop stop-color="#fff8bc" stop-opacity="0"/><stop offset="1" stop-color="#fff8bc" stop-opacity=".88"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#ec7d89"/><stop offset=".45" stop-color="#524484"/><stop offset="1" stop-color="#27205a"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#s)"/><circle cx="577" cy="332" r="102" fill="#ffd893"/>
+<path fill="#ffc0ae" opacity=".65" d="M0 288q160-32 332 4ZM490 248q220-21 310-14v9ZM250 316q185-23 300 7ZM502 367q194-34 298-22v17Z"/>
+<path fill="#9d5388" d="M0 348l91 25 80-16 168 44 198-8 97-12 87-20 79-36v100H0z"/>
+<rect y="411" width="800" height="190" fill="url(#sea)"/>
+<path fill="#fff0a5" d="M0 436l252-4-171 6ZM485 420l267-5-80 7ZM585 446l215-13-48 10ZM510 494l211-9-133 13Z"/>
+<path fill="#282149" d="M0 524l118-64 97 6 119-68 64 7 133-12 114 65 155 34v21L0 550Z"/>
+<path fill="#704575" d="M188 478l146-80 64 7-86 8-68 57ZM404 418l128-25 113 65-95-39-20 25-42-29Z"/>
+<path fill="#e5c2a2" d="M333 407l36-202h87l36 205z"/>
+<path fill="#fff6c6" d="M333 407l36-202h42l-11 202z"/>
+<path fill="#ed4e48" d="M356 283h114l7 43H348Z"/>
+<path fill="#1f1b45" d="M397 408v-42a14 14 0 0 1 28 0v42zM344 143l68-52 68 52zM347 199h130v18H347z"/>
+<path fill="#642352" opacity=".5" d="M421 217h38l35 192h-47z"/>
+<path fill="#ffefa5" stroke="#2c204e" stroke-width="8" d="M368 143h88v56h-88z"/>
+<path fill="url(#beam)" d="M0 81l408 76v31L0 270z"/>
+<path fill="#29204a" d="M409 66h6v29h-6zM408 143h8v56h-8z"/>
+<g stroke="#2c204e" stroke-width="5" fill="none"><path d="M581 163q20 0 29 13 6-14 26-19M630 127q13-1 24 10 7-11 21-9"/></g>
+<path fill="#9683cb" d="M13 561l218-13-88 11ZM292 534l250-11-146 12ZM577 559l218-19-49 12ZM285 581l228-19-94 16Z"/>
+<path stroke="#fff4d7" stroke-width="4" stroke-linecap="round" d="M130 68h1m70 63h1m88-98h1m320 11h1m-71 79h1m-318-39h1m66 101h1m475-65h1m-683-12h1m490-25h1m-85-20h1m228-4h1m-659 6h1"/>
+</svg>

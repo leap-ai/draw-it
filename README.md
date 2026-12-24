@@ -1,92 +1,65 @@
-# DrawIt - Sketch to AI-Generated Image
+# Draw It · Sketch-to-image app with the Leap API
 
-![DrawIt App Banner](https://www.drawit.art/opengraph-image.jpg)
-![DrawIt App Interface](https://www.drawit.art/demo-screenshot.jpg)
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/import/project?template=https://github.com/leap-api/draw-it.git)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
-![ESLint](https://img.shields.io/badge/code_style-ESLint-5ed9c7.svg)
-[![Next.js](https://img.shields.io/badge/built_with-Next.js-0070f3)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/%3C%2F%3E-TypeScript-blue)](https://www.typescriptlang.org/)
+Draw on an HTML canvas. Turn the lines into a photo, 3D render, illustration or watercolor with Node.js and JavaScript.
 
-DrawIt is a web application designed to convert user sketches into AI-generated images. It utilizes Next.js 13, Chakra UI, and the Leap Remix API to provide this functionality..
+This version replaces the old Remix API demo.
 
-## Live Demo
+[Use this template](https://github.com/leap-ai/draw-it/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_readme)
 
-You can try out DrawIt with the live demo at [drawit.art](https://drawit.art/).
+![Local demo of Draw It · Sketch-to-image app with the Leap API](preview.png)
 
-## Leap API
+## Try the local demo
 
-Leap is an AI platform that offers a wide range of AI APIs, including the Remix API, which is used in the DrawIt app. To get started, sign up for an API key at [Leap](https://tryleap.ai/). After registering, access the Leap Dashboard and retrieve your API key.
+Use Node.js 22.13 or newer. The app has no package dependencies. The demo makes no calls to Leap.
 
-To find out more about the Leap Remix API, check out the [Leap Remix API reference](https://docs.tryleap.ai/reference/controlcontroller_create).
-
-## Getting Started
-
-Follow these steps to set up DrawIt in your local development environment:
-
-1. Clone the repository:
-
-```
-git clone https://github.com/leap-api/draw-it.git
-```
-
-2. Move into the `draw-it` directory:
-
-```
+```sh
+git clone https://github.com/leap-ai/draw-it.git
 cd draw-it
+npm test
+npm start
 ```
 
-3. Install dependencies:
+Open [http://127.0.0.1:4316](http://127.0.0.1:4316). Choose **Clear**, then draw with a pen, mouse or finger. **Undo** removes the last stroke. **Example** restores the lighthouse. Select **Check price**, then **Run demo**. The demo always returns the same local illustration.
 
-   For npm:
+## Connect to Leap
 
-   ```
-   npm install
-   ```
+1. Stop the local server.
+2. [Create a workspace key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_setup) with `generations:read` and `generations:write`.
+3. Copy [`.env.example`](.env.example) to `.env` in this directory.
+4. Set `LEAP_API_KEY` in that file. Set `LEAP_LIVE=1` to enable live mode.
+5. Run `npm start` again. Reload the page and check for **Live**.
 
-   For yarn:
+Choose a style and add an optional subject. Use a sketch you have the right to share. Confirm consent. **Check price** uploads the sketch to Leap. **Generate** spends credit on a successful run.
 
-   ```
-   yarn
-   ```
+The server requests [source deletion](https://www.tryleap.ai/docs/files) after a failed quote, a discard, an unused quote expiry or a final job status.
+A disconnect, server restart or API error can leave the upload in your workspace. Check your files in Leap.
+Deleting an upload does not delete the result. Leap retains results in your workspace.
 
-4. Create a `.env` file in the root directory and replace `your_api_key` with your actual Leap API key:
+## How it works
 
-```
-LEAP_API_KEY=your_api_key
-```
+[client.js](client.js) runs in the browser. [leap.js](leap.js) runs on the server and talks to Leap.
+[local.js](local.js) limits requests to the local address, checks the browser origin and serves only the demo files.
 
-5. Run the development server:
+The browser draws strokes on an 800 × 600 canvas. It exports a PNG when you request a live quote.
+The server uploads the bytes to [POST /v1/files](https://www.tryleap.ai/docs/files) and uses the returned ID as `sketch` for [leap/sketch-to-render@1](https://api.tryleap.ai/v1/public/models/leap/sketch-to-render@1).
+It sets `render`, the 4:3 shape and one output. It includes `subject` only if you add one.
 
-   For npm:
+A quote is free and lasts five minutes in this app. The server checks the price again before [POST /v1/generations](https://www.tryleap.ai/docs/generations). A changed price stops the run. A quote does not lock the price.
+Retry a lost response with **Resume this run**. The server uses the same idempotency key.
+Keep the tab and server open. Closing either does not cancel a paid run. If you lose the page, check Leap before you retry.
+Output links expire after 24 hours. Save your result.
 
-   ```
-   npm run dev
-   ```
+## Before you publish your own app
 
-   For yarn:
+Keep this example on a trusted computer. Anyone with local access can use the server.
+Keep the key out of browser code, screenshots, logs and Git.
+Add sign-in, per-user access checks, rate limits and a budget before you expose the server to other users.
+Store each run and its idempotency key with its owner in a database.
 
-   ```
-   yarn dev
-   ```
+For a 401, check the key on the server. For a 403, check its scopes.
+For a 402, check your [plan and credit](https://www.tryleap.ai/docs/pricing).
+For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors).
 
-6. Open your browser and visit `http://localhost:3000` to see the running app.
+The Leap mark identifies the API provider. Replace it with your own branding for your project.
 
-For additional guidance and instructions, refer to [the full guide](https://www.tryleap.ai/docs/how-to-build-a-sketch-to-image-app-with-leap-remix).
-
-## Note
-
-DrawIt uses Next.js 13 for its app routing. If you would like to use a prior version of Next.js, please be aware that code modifications may be required.
-
-## Contributing
-
-We welcome contributions and pull requests. For major changes, please open an issue first to discuss the proposed updates.
-
-## Resources
-
-- Discord Community: [Leap Discord](https://discord.gg/NCAKTUayPK)
-- Help Email: help@tryleap.ai
-
-## License
-
-The DrawIt app is licensed under the [MIT License](https://choosealicense.com/licenses/mit/).
+[More Leap examples](https://github.com/leap-ai) · [MIT license](LICENSE.md)
