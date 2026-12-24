@@ -4,13 +4,11 @@ Draw on an HTML canvas. Turn the lines into a photo, 3D render, illustration or 
 
 This version replaces the old Remix API demo.
 
-[Use this template](https://github.com/leap-ai/draw-it/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_readme)
-
-![Local demo of Draw It · Sketch-to-image app with the Leap API](preview.png)
+[Use this template](https://github.com/leap-ai/draw-it/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_docs) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_readme)
 
 ## Try the local demo
 
-Use Node.js 22.13 or newer. The app has no package dependencies. The demo makes no calls to Leap.
+Use Node.js 22.13 or newer. No API key or package install needed. The demo runs entirely on your computer.
 
 ```sh
 git clone https://github.com/leap-ai/draw-it.git
@@ -20,6 +18,38 @@ npm start
 ```
 
 Open [http://127.0.0.1:4316](http://127.0.0.1:4316). Choose **Clear**, then draw with a pen, mouse or finger. **Undo** removes the last stroke. **Example** restores the lighthouse. Select **Check price**, then **Run demo**. The demo always returns the same local illustration.
+
+![Drawing canvas with a lighthouse sketch and render options](preview.png)
+
+## Render the same sketch in two styles
+
+Draw a frame, two circles and a basket. Add a short subject to help the model interpret the lines. Compare `watercolor` with `3d` while keeping the drawing and subject fixed.
+
+This is the body for `POST /v1/quotes`. Replace `file_FROM_UPLOAD` with the ID from [POST /v1/files](https://www.tryleap.ai/docs/files?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_docs).
+
+```json
+{
+  "model": "leap/sketch-to-render@1",
+  "input": {
+    "sketch": "file_FROM_UPLOAD",
+    "subject": "A bicycle with a basket of tulips",
+    "render": "watercolor",
+    "aspect_ratio": "4:3",
+    "n": 1
+  }
+}
+```
+
+Check the current `render` options from your terminal with Node.js. This reads the public schema without a key. It sends no prompt or file and starts no run.
+
+```sh
+node --input-type=module <<'JS'
+const response = await fetch("https://api.tryleap.ai/v1/public/models/leap/sketch-to-render@1")
+if (!response.ok) throw Error("Model lookup failed " + response.status)
+const model = await response.json()
+console.log(model.id, model.status, model.input_schema.properties.render)
+JS
+```
 
 ## Connect to Leap
 
@@ -31,7 +61,7 @@ Open [http://127.0.0.1:4316](http://127.0.0.1:4316). Choose **Clear**, then draw
 
 Choose a style and add an optional subject. Use a sketch you have the right to share. Confirm consent. **Check price** uploads the sketch to Leap. **Generate** spends credit on a successful run.
 
-The server requests [source deletion](https://www.tryleap.ai/docs/files) after a failed quote, a discard, an unused quote expiry or a final job status.
+The server requests [source deletion](https://www.tryleap.ai/docs/files?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_docs) after a failed quote, a clear refusal on the first submission, a discard, an unused quote expiry or a final job status.
 A disconnect, server restart or API error can leave the upload in your workspace. Check your files in Leap.
 Deleting an upload does not delete the result. Leap retains results in your workspace.
 
@@ -41,13 +71,15 @@ Deleting an upload does not delete the result. Leap retains results in your work
 [local.js](local.js) limits requests to the local address, checks the browser origin and serves only the demo files.
 
 The browser draws strokes on an 800 × 600 canvas. It exports a PNG when you request a live quote.
-The server uploads the bytes to [POST /v1/files](https://www.tryleap.ai/docs/files) and uses the returned ID as `sketch` for [leap/sketch-to-render@1](https://api.tryleap.ai/v1/public/models/leap/sketch-to-render@1).
+The server uploads the bytes to [POST /v1/files](https://www.tryleap.ai/docs/files?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_docs) and uses the returned ID as `sketch` for [leap/sketch-to-render@1](https://api.tryleap.ai/v1/public/models/leap/sketch-to-render@1).
 It sets `render`, the 4:3 shape and one output. It includes `subject` only if you add one.
 
-A quote is free and lasts five minutes in this app. The server checks the price again before [POST /v1/generations](https://www.tryleap.ai/docs/generations). A changed price stops the run. A quote does not lock the price.
+A quote is free and lasts five minutes in this app. The server checks the price again before [POST /v1/generations](https://www.tryleap.ai/docs/generations?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_docs). A changed price stops the run. A quote does not lock the price.
 Retry a lost response with **Resume this run**. The server uses the same idempotency key.
 Keep the tab and server open. Closing either does not cancel a paid run. If you lose the page, check Leap before you retry.
 Output links expire after 24 hours. Save your result.
+
+If the first submission times out, check your runs in Leap. **Resume this run** sends the same request and key if the server still needs a run ID. If Leap never received the original request, this can start a paid run at the current price.
 
 ## Before you publish your own app
 
@@ -57,8 +89,8 @@ Add sign-in, per-user access checks, rate limits and a budget before you expose 
 Store each run and its idempotency key with its owner in a database.
 
 For a 401, check the key on the server. For a 403, check its scopes.
-For a 402, check your [plan and credit](https://www.tryleap.ai/docs/pricing).
-For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors).
+For a 402, check your [plan and credit](https://www.tryleap.ai/docs/pricing?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_docs).
+For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_docs).
 
 The Leap mark identifies the API provider. Replace it with your own branding for your project.
 
