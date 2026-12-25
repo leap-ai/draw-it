@@ -20,7 +20,13 @@ cd draw-it && npm start
 
 Open [http://127.0.0.1:4316](http://127.0.0.1:4316). Choose **Clear**, then draw with a pen, mouse or finger. **Undo** removes the last stroke. **Example** restores the lighthouse. Select **Check price**, then **Run demo**. The demo always returns the same local illustration.
 
-The header shows two styles from [Leap’s gallery](https://www.tryleap.ai/recipes/sketch-to-render?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_gallery). Live results vary. Try a simple house with a pitched roof. Use **Watercolor** first, then try a 3D render. The gallery shows two interpretations of one house drawing.
+## Examples made on Leap
+
+[![One house sketch rendered as an illustration, a 3D image and a watercolor.](artwork/gallery.webp)](https://www.tryleap.ai/recipes/sketch-to-render?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_gallery)
+
+[See the full gallery on Leap](https://www.tryleap.ai/recipes/sketch-to-render?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_gallery). These are examples from the public catalog. Your results will vary.
+
+Try a simple house with a pitched roof. Use **Watercolor** first, then try a 3D render.
 
 <details>
 <summary>See the local demo and run its tests</summary>
