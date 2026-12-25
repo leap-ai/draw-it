@@ -22,6 +22,21 @@ cd draw-it && npm start
 
 Open [http://127.0.0.1:4316](http://127.0.0.1:4316). Choose **Clear**, then draw with a pen, mouse or finger. **Undo** removes the last stroke. **Example** restores the lighthouse. Select **Check price**, then **Run demo**. The demo always returns the same local illustration.
 
+## Call the API directly
+
+After uploading a sketch to `POST /v1/files` (getting `file_...`), quote first and render with a fresh UUID `idempotency-key`:
+
+```sh
+curl -fsS https://api.tryleap.ai/v1/generations \
+  -H "x-api-key: $LEAP_API_KEY" \
+  -H "idempotency-key: $(uuidgen)" \
+  -H "prefer: wait=60" \
+  -H "content-type: application/json" \
+  -d '{"model":"leap/sketch-to-render@1","input":{"sketch":"file_FROM_UPLOAD","subject":"Modern house with a garden","render":"watercolor","aspect_ratio":"4:3","n":1}}'
+```
+
+Using Claude Code, Codex, or Cursor? Install [Leap Agent Skills](https://github.com/leap-ai/skills) with `npx --yes skills add leap-ai/skills -y --agent claude-code`.
+
 ## Examples made on Leap
 
 [![One house sketch rendered as an illustration, a 3D image and a watercolor.](artwork/gallery.webp)](https://www.tryleap.ai/recipes/sketch-to-render?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=draw-it_gallery)
